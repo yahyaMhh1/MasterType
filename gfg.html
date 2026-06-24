@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتقان — تعلّم الطباعة السريعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== الوضع الليلي (كلاسيكي) ===== */
+        :root {
+            --bg:#0e0f14;--surface:#16171f;--card:#1c1d28;--border:#2a2b38;
+            --accent:#c9a243;--accent-dim:rgba(201,162,67,.1);--accent-glow:rgba(201,162,67,.25);
+            --error:#bf4f4f;--error-dim:rgba(191,79,79,.12);--warning:#d1a040;
+            --fg:#e6e0d2;--fg-secondary:#958f82;--muted:#5c5850;
+            --key-bg:linear-gradient(180deg,#23242f 0%,#1c1d28 100%);--key-shadow:#0e0f14;
+            --home-key-bg:linear-gradient(180deg,#1a2a24 0%,#162420 100%);--home-key-border:#2e4a3e;--home-key-color:#7dba9e;
+            --top-key-bg:linear-gradient(180deg,#1a2234 0%,#161d2c 100%);--top-key-border:#2a4464;--top-key-color:#7aaac8;
+            --bottom-key-bg:linear-gradient(180deg,#28221a 0%,#221c14 100%);--bottom-key-border:#4a3e2a;--bottom-key-color:#c8a060;
+            --adv-color:#c9a243;--adv-dim:rgba(201,162,67,.08);--adv-border:rgba(201,162,67,.2);
+            --test-color:#b84a4a;--test-dim:rgba(184,74,74,.08);--test-border:rgba(184,74,74,.2);
+            --kb-area-bg:rgba(22,23,31,.92);--header-bg:rgba(22,23,31,.88);--footer-bg:rgba(14,15,20,.7);
+            --blob1:#c9a243;--blob2:#4a6a8a;--blob3:#8a5a30;--blob-opacity:.07;
+        }
+
+        /* ===== الوضع الصباحي (فاتح كلاسيكي) ===== */
+        [data-theme="light"] {
+            --bg:#f5f0e8;--surface:#ffffff;--card:#ffffff;--border:#d4cfc4;
+            --accent:#9a7a2a;--accent-dim:rgba(154,122,42,.08);--accent-glow:rgba(154,122,42,.2);
+            --error:#a83a3a;--error-dim:rgba(168,58,58,.08);--warning:#b08520;
+            --fg:#2a2520;--fg-secondary:#6a6258;--muted:#9a9288;
+            --key-bg:linear-gradient(180deg,#ffffff 0%,#f0ebe2 100%);--key-shadow:#b0a898;
+            --home-key-bg:linear-gradient(180deg,#e8f0ea 0%,#d0e0d6 100%);--home-key-border:#5a8a6a;--home-key-color:#3a6a4a;
+            --top-key-bg:linear-gradient(180deg,#e4ecf4 0%,#d0dce8 100%);--top-key-border:#4a7a9a;--top-key-color:#2a5a7a;
+            --bottom-key-bg:linear-gradient(180deg,#f4ece0 0%,#e8dcc8 100%);--bottom-key-border:#9a8050;--bottom-key-color:#7a6030;
+            --adv-color:#9a7a2a;--adv-dim:rgba(154,122,42,.06);--adv-border:rgba(154,122,42,.18);
+            --test-color:#a83a3a;--test-dim:rgba(168,58,58,.06);--test-border:rgba(168,58,58,.18);
+            --kb-area-bg:rgba(255,255,255,.92);--header-bg:rgba(255,255,255,.88);--footer-bg:rgba(245,240,232,.8);
+            --blob1:#d4b050;--blob2:#6a8aaa;--blob3:#b0884a;--blob-opacity:.1;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box}
+        .theme-toggle-btn{background:none;border:none;color:var(--fg-secondary);font-size:1.3rem;cursor:pointer;transition:all .3s;padding:8px;border-radius:10px;display:flex;align-items:center;justify-content:center;width:38px;height:38px}
+        .theme-toggle-btn:hover{color:var(--accent);background:var(--accent-dim)}
+
+        body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+        .bg-effects{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+        .blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:var(--blob-opacity);transition:background .6s,opacity .6s}
+        .blob-1{width:500px;height:500px;background:var(--blob1);top:-10%;right:-5%;animation:bf1 28s ease-in-out infinite}
+        .blob-2{width:400px;height:400px;background:var(--blob2);bottom:-10%;left:-5%;animation:bf2 32s ease-in-out infinite}
+        .blob-3{width:300px;height:300px;background:var(--blob3);top:50%;left:40%;animation:bf3 22s ease-in-out infinite;opacity:calc(var(--blob-opacity) * .6)}
+        @keyframes bf1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-80px,60px) scale(1.1)}66%{transform:translate(40px,-40px) scale(.9)}}
+        @keyframes bf2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-80px) scale(1.15)}66%{transform:translate(-50px,30px) scale(.85)}}
+        @keyframes bf3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-100px,-60px) scale(1.2)}}
+        .screen{display:none;position:relative;z-index:1;min-height:100vh}
+        .screen.active{display:flex;flex-direction:column}
+
+        /* ===== الرئيسية ===== */
+        #landing-screen{align-items:center;padding:0 20px}
+        .landing-header{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;padding:24px 0;animation:fd .6s ease-out}
+        .logo{display:flex;align-items:center;gap:12px;font-size:1.2rem;font-weight:700;color:var(--accent);transition:color .3s}
+        .logo i{font-size:1.5rem}
+        .header-links{display:flex;gap:16px;align-items:center}
+        .header-links a{color:var(--fg-secondary);text-decoration:none;font-size:.95rem;transition:color .3s}
+        .header-links a:hover{color:var(--accent)}
+        .hero{text-align:center;padding:80px 0 60px;max-width:800px;animation:fu .8s ease-out}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-dim);border:1px solid var(--accent-glow);color:var(--accent);padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:28px;transition:all .3s}
+        .hero-badge .dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pd 2s ease-in-out infinite}
+        @keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+        .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.3;margin-bottom:20px;background:linear-gradient(135deg,var(--fg) 0%,#c8c0b0 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero p{font-size:1.15rem;color:var(--fg-secondary);line-height:1.8;max-width:600px;margin:0 auto}
+
+        .trainings-section{width:100%;max-width:1100px;padding:40px 0 0;animation:fu 1s ease-out .2s both}
+        .section-title{font-size:1.4rem;font-weight:700;margin-bottom:32px;display:flex;align-items:center;gap:10px}
+        .section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to left,transparent,var(--border))}
+        .trainings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .training-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 28px;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.25,.46,.45,.94);cursor:default}
+        .training-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:var(--border);transition:background .4s}
+        .training-card.active-card{cursor:pointer}
+        .training-card.active-card:hover{transform:translateY(-6px);border-color:rgba(201,162,67,.3);box-shadow:0 20px 60px rgba(0,0,0,.25),0 0 40px var(--accent-dim)}
+        [data-theme="light"] .training-card.active-card:hover{box-shadow:0 20px 60px rgba(0,0,0,.08),0 0 40px var(--accent-dim)}
+        .training-card.active-card:hover::before{background:linear-gradient(to left,var(--accent),#8a7a40)}
+        .card-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:20px}
+        .active-card .card-icon{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-glow)}
+        .card-number{position:absolute;top:20px;left:24px;font-size:3rem;font-weight:900;color:var(--accent);line-height:1;opacity:.04}
+        .training-card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px;color:var(--fg)}
+        .training-card p{font-size:.88rem;color:var(--fg-secondary);line-height:1.7;margin-bottom:18px}
+        .card-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:10px;font-size:.9rem;font-weight:600;font-family:'Cairo',sans-serif;border:none;cursor:pointer;transition:all .3s}
+        .btn-primary{background:var(--accent);color:#1a1a14}
+        .btn-primary:hover{filter:brightness(1.15);box-shadow:0 4px 20px var(--accent-glow)}
+        .card-keys{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
+        .card-key-badge{background:var(--accent-dim);border:1px solid rgba(201,162,67,.15);color:var(--accent);padding:2px 9px;border-radius:6px;font-size:.78rem;font-weight:600;transition:all .3s}
+        .card-key-badge.top-k{background:rgba(122,170,200,.08);border-color:rgba(122,170,200,.15);color:var(--top-key-color)}
+        .card-key-badge.bottom-k{background:rgba(200,160,96,.08);border-color:rgba(200,160,96,.15);color:var(--bottom-key-color)}
+
+        /* ===== المتقدم والاختبار ===== */
+        .advanced-section{width:100%;max-width:1100px;padding:40px 0 20px;animation:fu 1s ease-out .35s both}
+        .adv-card{background:linear-gradient(135deg,rgba(201,162,67,.04) 0%,var(--card) 40%,rgba(201,162,67,.02) 100%);border:1px solid var(--adv-border);border-radius:20px;padding:44px 40px;position:relative;overflow:hidden;cursor:pointer;transition:all .4s cubic-bezier(.25,.46,.45,.94);margin-bottom:24px}
+        .adv-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(to left,var(--adv-color),#8a7a40)}
+        .adv-card:hover{transform:translateY(-4px);border-color:rgba(201,162,67,.35);box-shadow:0 24px 80px rgba(0,0,0,.25),0 0 60px rgba(201,162,67,.1)}
+        [data-theme="light"] .adv-card:hover{box-shadow:0 24px 80px rgba(0,0,0,.06),0 0 60px rgba(201,162,67,.08)}
+        .adv-card-inner{display:flex;align-items:center;gap:36px}
+        .adv-icon-wrap{flex-shrink:0;width:80px;height:80px;border-radius:20px;background:var(--adv-dim);border:1px solid var(--adv-border);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--adv-color)}
+        .adv-content{flex:1}
+        .adv-label{display:inline-flex;align-items:center;gap:6px;background:var(--adv-dim);border:1px solid var(--adv-border);color:var(--adv-color);padding:4px 14px;border-radius:6px;font-size:.75rem;font-weight:700;margin-bottom:12px;letter-spacing:1px}
+        .adv-content h3{font-size:1.4rem;font-weight:800;margin-bottom:8px}
+        .adv-content p{font-size:.92rem;color:var(--fg-secondary);line-height:1.7;margin-bottom:16px;max-width:700px}
+        .adv-keys{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+        .adv-keys .card-key-badge{font-size:.72rem;padding:1px 8px}
+        .adv-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 32px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Cairo',sans-serif;border:none;cursor:pointer;transition:all .3s;background:linear-gradient(135deg,var(--adv-color),#a88630);color:#1a1a14}
+        .adv-btn:hover{filter:brightness(1.15);box-shadow:0 6px 30px rgba(201,162,67,.2);transform:translateX(-4px)}
+        .adv-card-number{position:absolute;bottom:16px;left:28px;font-size:4rem;font-weight:900;color:var(--accent);line-height:1;opacity:.03}
+        .adv-text-preview{margin-top:16px;padding:14px 18px;background:rgba(0,0,0,.15);border-radius:10px;border:1px solid var(--border);font-size:.82rem;color:var(--muted);line-height:1.8;max-height:70px;overflow:hidden;position:relative;transition:all .3s}
+        [data-theme="light"] .adv-text-preview{background:rgba(0,0,0,.03)}
+        .adv-text-preview::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(to top,var(--card),transparent)}
+
+        .test-card{background:linear-gradient(135deg,rgba(184,74,74,.04) 0%,var(--card) 40%,rgba(184,74,74,.02) 100%);border:1px solid var(--test-border);border-radius:20px;padding:44px 40px;position:relative;overflow:hidden;cursor:pointer;transition:all .4s cubic-bezier(.25,.46,.45,.94)}
+        .test-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(to left,var(--test-color),#8a3a3a)}
+        .test-card:hover{transform:translateY(-4px);border-color:rgba(184,74,74,.35);box-shadow:0 24px 80px rgba(0,0,0,.25),0 0 60px rgba(184,74,74,.08)}
+        [data-theme="light"] .test-card:hover{box-shadow:0 24px 80px rgba(0,0,0,.06),0 0 60px rgba(184,74,74,.05)}
+        .test-icon-wrap{flex-shrink:0;width:80px;height:80px;border-radius:20px;background:var(--test-dim);border:1px solid var(--test-border);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--test-color)}
+        .test-label{display:inline-flex;align-items:center;gap:6px;background:var(--test-dim);border:1px solid var(--test-border);color:var(--test-color);padding:4px 14px;border-radius:6px;font-size:.75rem;font-weight:700;margin-bottom:12px;letter-spacing:1px}
+        .test-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 32px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Cairo',sans-serif;border:none;cursor:pointer;transition:all .3s;background:linear-gradient(135deg,var(--test-color),#8a3232);color:#f0e6e0}
+        .test-btn:hover{filter:brightness(1.15);box-shadow:0 6px 30px rgba(184,74,74,.2);transform:translateX(-4px)}
+        .test-card-number{position:absolute;bottom:16px;left:28px;font-size:4rem;font-weight:900;color:var(--test-color);line-height:1;opacity:.03}
+        .test-features{display:flex;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+        .test-feat{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--fg-secondary)}
+        .test-feat i{color:var(--test-color);font-size:.75rem}
+
+        .features{width:100%;max-width:1100px;padding:40px 0 80px;animation:fu 1s ease-out .5s both}
+        .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+        .feature-item{text-align:center;padding:28px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border);transition:all .3s}
+        .feature-item i{font-size:1.6rem;color:var(--accent);margin-bottom:14px;display:block}
+        .feature-item h4{font-size:.95rem;font-weight:700;margin-bottom:6px}
+        .feature-item p{font-size:.8rem;color:var(--fg-secondary);line-height:1.6}
+
+        /* ===== النوافذ المنبثقة ===== */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,9,14,.85);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;animation:fi .3s ease-out;transition:background .3s}
+        [data-theme="light"] .modal-overlay{background:rgba(42,37,32,.4)}
+        .modal-overlay.show{display:flex}
+        .modal-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:520px;width:90%;animation:mi .4s cubic-bezier(.34,1.56,.64,1);transition:all .3s}
+        .modal-box h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+        .modal-box .modal-desc{color:var(--fg-secondary);font-size:.95rem;margin-bottom:8px}
+        .modal-training-info{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:24px;font-size:.88rem;color:var(--fg-secondary);transition:all .3s}
+        .modal-training-info i{color:var(--accent);font-size:1rem}
+        .modal-training-info strong{color:var(--fg)}
+        .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+        .time-option{padding:24px 12px;background:var(--card);border:2px solid var(--border);border-radius:14px;text-align:center;cursor:pointer;transition:all .3s;font-family:'Cairo',sans-serif}
+        .time-option:hover{border-color:var(--accent);background:var(--accent-dim);transform:translateY(-2px)}
+        .time-option .time-val{font-size:1.8rem;font-weight:800;color:var(--fg);display:block}
+        .time-option .time-label{font-size:.82rem;color:var(--fg-secondary);margin-top:4px}
+        .modal-back{display:flex;align-items:center;gap:8px;background:none;border:none;color:var(--fg-secondary);cursor:pointer;font-size:.9rem;font-family:'Cairo',sans-serif;transition:color .3s}
+        .modal-back:hover{color:var(--fg)}
+
+        /* ===== شاشة الكتابة ===== */
+        #typing-screen{padding:0}
+        .progress-bar-track{position:fixed;top:0;left:0;right:0;height:4px;background:var(--border);z-index:100;transition:background .3s}
+        .progress-bar-fill{height:100%;background:linear-gradient(to left,var(--accent),#8a7a40);width:0%;transition:width .3s ease;border-radius:0 2px 2px 0}
+        .typing-header{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:var(--header-bg);backdrop-filter:blur(12px);position:sticky;top:4px;z-index:50;transition:all .3s}
+        .typing-title{display:flex;align-items:center;gap:10px;font-size:.92rem;font-weight:700;color:var(--fg)}
+        .typing-title .tt-badge{padding:4px 12px;border-radius:6px;font-size:.78rem;font-weight:600;border:1px solid var(--accent-glow);background:var(--accent-dim);color:var(--accent);transition:all .3s}
+        .typing-title .tt-badge.adv-badge{background:var(--adv-dim);color:var(--adv-color);border-color:var(--adv-border)}
+        .typing-title .tt-badge.test-badge{background:var(--test-dim);color:var(--test-color);border-color:var(--test-border)}
+        .back-btn{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);color:var(--fg-secondary);padding:8px 18px;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.88rem;font-weight:600;transition:all .3s}
+        .back-btn:hover{border-color:var(--error);color:var(--error);background:var(--error-dim)}
+        .stats-row{display:flex;gap:28px;align-items:center}
+        .stat-item{text-align:center}
+        .stat-value{font-size:1.3rem;font-weight:800;color:var(--fg);line-height:1.2}
+        .stat-value.timer{color:var(--accent)}
+        .stat-value.error-count{color:var(--error)}
+        .stat-label{font-size:.72rem;color:var(--fg-secondary);font-weight:500}
+
+        /* ===== وضع الحرف ===== */
+        .text-area{flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 60px 20px;overflow-y:auto}
+        .text-container{width:100%;max-width:900px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 36px;direction:rtl;line-height:2.8;font-size:1.6rem;font-weight:600;letter-spacing:.3px;position:relative;min-height:200px;transition:all .3s}
+        .text-container.adv-text{line-height:2.6;font-size:1.35rem;font-weight:600}
+        .text-label{position:absolute;top:-12px;right:24px;background:var(--surface);padding:2px 16px;border-radius:6px;font-size:.78rem;color:var(--fg-secondary);border:1px solid var(--border);font-weight:600;transition:all .3s}
+        .char{position:relative;transition:color .1s,background .1s;border-radius:3px;padding:2px 1px}
+        .char.upcoming{color:var(--muted)}
+        .char.current{color:var(--fg);background:var(--accent-dim);border-bottom:2.5px solid var(--accent);animation:cb 1s step-end infinite}
+        @keyframes cb{0%,100%{border-bottom-color:var(--accent)}50%{border-bottom-color:transparent}}
+        .char.correct{color:var(--accent)}
+        .char.incorrect{color:var(--error);background:var(--error-dim);text-decoration:underline;text-decoration-color:var(--error)}
+        .char.space-char{display:inline-block;min-width:.5em}
+        .char.space-char.correct{background:var(--accent-dim)}
+        .char.space-char.incorrect{background:var(--error-dim)}
+        .char.punct{font-size:.9em}
+
+        /* ===== لوحة المفاتيح ===== */
+        .keyboard-area{padding:16px 20px 20px;background:var(--kb-area-bg);border-top:1px solid var(--border);backdrop-filter:blur(10px);transition:all .3s}
+        .keyboard-hint{text-align:center;margin-bottom:10px;font-size:.82rem;color:var(--fg-secondary)}
+        .keyboard-hint span{color:var(--accent);font-weight:700}
+        .keyboard{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:920px;margin:0 auto}
+        .kb-row{display:flex;gap:5px;justify-content:center}
+        .key{width:54px;height:48px;background:var(--key-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:600;color:var(--fg-secondary);box-shadow:0 3px 0 var(--key-shadow),0 4px 8px rgba(0,0,0,.25);transition:all .08s ease;user-select:none;position:relative}
+        .key.home-key{background:var(--home-key-bg);border-color:var(--home-key-border);color:var(--home-key-color)}
+        .key.home-key::after{content:'';position:absolute;bottom:4px;width:16px;height:2px;background:var(--home-key-border);border-radius:1px}
+        .key.top-row-key{background:var(--top-key-bg);border-color:var(--top-key-border);color:var(--top-key-color)}
+        .key.top-row-key::after{content:'';position:absolute;bottom:4px;width:16px;height:2px;background:var(--top-key-border);border-radius:1px}
+        .key.bottom-row-key{background:var(--bottom-key-bg);border-color:var(--bottom-key-border);color:var(--bottom-key-color)}
+        .key.bottom-row-key::after{content:'';position:absolute;bottom:4px;width:16px;height:2px;background:var(--bottom-key-border);border-radius:1px}
+        .key.active-key{background:linear-gradient(180deg,#c9a243 0%,#a88630 100%)!important;color:var(--bg)!important;border-color:#d4ae50!important;box-shadow:0 0 20px var(--accent-glow),0 3px 0 #7a6420!important;transform:scale(1.08);z-index:2}
+        .key.active-key::after{display:none}
+        .key.pressed{transform:translateY(3px);box-shadow:0 0 0 var(--key-shadow),0 1px 3px rgba(0,0,0,.3)}
+        .space-key{width:340px;height:48px}
+        .key-sm{width:40px;font-size:.8rem;color:var(--muted)}
+        .kb-legend{display:flex;justify-content:center;gap:20px;margin-top:10px;font-size:.73rem;color:var(--fg-secondary)}
+        .kb-legend-item{display:flex;align-items:center;gap:6px}
+        .kb-legend-dot{width:12px;height:12px;border-radius:3px;transition:all .3s}
+        .kb-legend-dot.home{background:var(--home-key-bg);border:1px solid var(--home-key-border)}
+        .kb-legend-dot.top{background:var(--top-key-bg);border:1px solid var(--top-key-border)}
+        .kb-legend-dot.bottom{background:var(--bottom-key-bg);border:1px solid var(--bottom-key-border)}
+        .kb-legend-dot.inactive{background:var(--key-bg);border:1px solid var(--border)}
+
+        /* ===== وضع الكلمة ===== */
+        .word-fullscreen{flex:1;display:none;flex-direction:column;overflow:hidden}
+        .word-fullscreen.active{display:flex}
+        .text-area.word-hidden{display:none}
+        .keyboard-area.kb-hidden{display:none}
+        .word-wrapper{flex:1;display:flex;flex-direction:column;overflow:hidden}
+        .source-panel{padding:20px 32px 16px;border-bottom:1px solid var(--border);overflow-y:auto;direction:rtl;font-size:1.2rem;font-weight:600;line-height:2.4;color:var(--muted);flex-shrink:0;max-height:240px;background:var(--surface);scrollbar-width:thin;transition:all .3s}
+        .source-panel-label{font-size:.75rem;color:var(--fg-secondary);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px;position:sticky;top:0;background:var(--surface);padding:4px 0;z-index:2;transition:background .3s}
+        .source-panel-label i{color:var(--accent);font-size:.7rem}
+        .sw{transition:all .15s;border-radius:3px;padding:1px 2px}
+        .sw-active{color:var(--fg);background:var(--accent-dim)}
+        .sw-correct{color:var(--accent)}
+        .sw-error{color:var(--error)}
+        .sw-break{display:block;height:10px}
+        .word-divider{height:2px;background:linear-gradient(to left,transparent 5%,var(--accent) 50%,transparent 95%);flex-shrink:0;opacity:.25}
+        .typed-panel{flex:1;padding:24px 32px 32px;direction:rtl;font-size:1.4rem;font-weight:600;line-height:2.6;overflow-y:auto;background:var(--card);min-height:200px;transition:all .3s}
+        .typed-panel-label{font-size:.75rem;color:var(--fg-secondary);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+        .typed-panel-label i{color:var(--test-color);font-size:.7rem}
+        .tw{transition:color .15s;border-radius:3px;padding:2px 3px}
+        .tw-correct{color:var(--accent)}
+        .tw-error{color:var(--error);background:var(--error-dim);font-weight:700}
+        .tw-current{color:var(--fg)}
+        .tw-break{display:block;height:10px}
+        .word-cursor{display:inline-block;width:2px;height:1.2em;background:var(--accent);vertical-align:text-bottom;animation:cb 1s step-end infinite;margin-right:2px}
+        .word-footer{padding:10px 32px;background:var(--footer-bg);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;flex-wrap:wrap;gap:8px;transition:all .3s}
+        .word-hint{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+        .word-hint kbd{background:var(--card);border:1px solid var(--border);padding:1px 8px;border-radius:4px;font-size:.72rem;font-family:'Cairo',sans-serif;color:var(--fg-secondary)}
+        .word-progress-text{font-size:.78rem;color:var(--fg-secondary);font-weight:600}
+
+        /* ===== النتائج ===== */
+        .results-content{text-align:center}
+        .grade-badge{display:inline-flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;font-size:2rem;font-weight:900;margin-bottom:16px;animation:gi .6s cubic-bezier(.34,1.56,.64,1)}
+        .grade-excellent{background:var(--accent-dim);color:var(--accent);border:3px solid var(--accent);box-shadow:0 0 30px var(--accent-dim)}
+        .grade-very-good{background:rgba(122,170,200,.1);color:#7aaac8;border:3px solid #7aaac8;box-shadow:0 0 30px rgba(122,170,200,.12)}
+        .grade-good{background:rgba(209,160,64,.1);color:var(--warning);border:3px solid var(--warning);box-shadow:0 0 30px rgba(209,160,64,.12)}
+        .grade-acceptable{background:rgba(200,140,60,.1);color:#c88c3c;border:3px solid #c88c3c}
+        .grade-weak{background:var(--error-dim);color:var(--error);border:3px solid var(--error)}
+        .grade-text{font-size:1.3rem;font-weight:800;margin-bottom:24px}
+        .results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px}
+        .result-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 14px;transition:all .3s}
+        .result-card .r-val{font-size:1.5rem;font-weight:800}
+        .result-card .r-label{font-size:.78rem;color:var(--fg-secondary);margin-top:2px}
+        .results-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+        .btn-result{padding:12px 28px;border-radius:12px;font-size:.95rem;font-weight:700;font-family:'Cairo',sans-serif;border:none;cursor:pointer;transition:all .3s}
+        .btn-retry{background:var(--accent);color:#1a1a14}
+        .btn-retry:hover{filter:brightness(1.15);box-shadow:0 4px 20px var(--accent-glow)}
+        .btn-menu{background:var(--card);color:var(--fg-secondary);border:1px solid var(--border)}
+        .btn-menu:hover{border-color:var(--fg-secondary);color:var(--fg)}
+
+        @keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fd{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fi{from{opacity:0}to{opacity:1}}
+        @keyframes mi{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+        @keyframes gi{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+
+        @media(max-width:900px){
+            .trainings-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+            .features-grid{grid-template-columns:repeat(2,1fr)}
+            .text-area{padding:24px 20px 16px}
+            .text-container{padding:24px 20px;font-size:1.15rem}
+            .text-container.adv-text{font-size:1rem}
+            .source-panel{font-size:.88rem;padding:16px 20px;max-height:180px}
+            .typed-panel{font-size:1.1rem;padding:20px}
+            .key{width:42px;height:40px;font-size:.9rem}
+            .key-sm{width:32px}
+            .space-key{width:240px}
+            .stats-row{gap:16px}
+            .stat-value{font-size:1.1rem}
+            .typing-header{padding:12px 16px}
+            .typing-title{display:none}
+            .adv-card-inner{flex-direction:column;text-align:center;gap:20px}
+            .adv-content p{max-width:100%}
+            .word-footer{padding:8px 16px}
+        }
+        @media(max-width:600px){
+            .hero{padding:40px 0 30px}
+            .hero h1{font-size:1.8rem}
+            .typing-header{flex-wrap:wrap;gap:10px;justify-content:center}
+            .stats-row{gap:10px}
+            .text-container{font-size:1rem;line-height:2.3;padding:20px 16px}
+            .text-container.adv-text{font-size:.9rem;line-height:2.2}
+            .source-panel{font-size:.82rem;line-height:2;padding:12px 16px;max-height:150px}
+            .typed-panel{font-size:1rem;line-height:2.5;padding:16px}
+            .key{width:30px;height:34px;font-size:.7rem;border-radius:4px}
+            .key-sm{width:22px;font-size:.6rem}
+            .space-key{width:150px;height:34px}
+            .kb-row{gap:2px}
+            .keyboard-area{padding:10px 6px 14px}
+            .modal-box{padding:28px 20px}
+            .time-grid{gap:8px}
+            .time-option{padding:16px 8px}
+            .time-option .time-val{font-size:1.4rem}
+            .kb-legend{gap:8px;font-size:.62rem}
+            .card-keys{gap:3px}
+            .card-key-badge{font-size:.68rem;padding:1px 6px}
+            .adv-card,.test-card{padding:28px 20px}
+            .adv-icon-wrap,.test-icon-wrap{width:60px;height:60px;font-size:1.5rem}
+            .adv-btn,.test-btn{padding:10px 24px;font-size:.9rem}
+            .adv-text-preview{display:none}
+            .test-features{gap:12px}
+            .test-feat{font-size:.75rem}
+            .word-footer{flex-direction:column;align-items:flex-start;gap:4px}
+            .word-hint{font-size:.72rem}
+        }
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+    </style>
+</head>
+<body>
+
+<div class="bg-effects"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<!-- ===== الصفحة الرئيسية ===== -->
+<div id="landing-screen" class="screen active">
+    <header class="landing-header">
+        <div class="logo"><i class="fas fa-keyboard"></i> إتقان</div>
+        <nav class="header-links">
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل المظهر" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+            <a href="#">التدريبات</a>
+            <a href="#">الإحصائيات</a>
+            <a href="#">المساعدة</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="hero-badge"><span class="dot"></span> ابدأ رحلتك في الطباعة الاحترافية</div>
+        <h1>تعلّم الكتابة على لوحة المفاتيح بسرعة ودقة</h1>
+        <p>منهج تدريبي متكامل من الكلمات البسيطة إلى النصوص الكاملة مع اختبارات تقييمية</p>
+    </section>
+    <section class="trainings-section">
+        <h2 class="section-title">التدريبات الأساسية</h2>
+        <div class="trainings-grid">
+            <div class="training-card active-card" onclick="openTimeModal(1)" role="button" tabindex="0">
+                <span class="card-number">01</span>
+                <div class="card-icon"><i class="fas fa-align-center"></i></div>
+                <h3>خط الارتكاز</h3>
+                <p>تعلّم الكتابة على الصف الرئيسي</p>
+                <div class="card-keys"><span class="card-key-badge">ش</span><span class="card-key-badge">س</span><span class="card-key-badge">ي</span><span class="card-key-badge">ب</span><span class="card-key-badge">ل</span><span class="card-key-badge">ا</span><span class="card-key-badge">ت</span><span class="card-key-badge">ن</span><span class="card-key-badge">م</span><span class="card-key-badge">ك</span><span class="card-key-badge">ط</span></div>
+                <button class="card-btn btn-primary">ابدأ التدريب <i class="fas fa-arrow-left"></i></button>
+            </div>
+            <div class="training-card active-card" onclick="openTimeModal(2)" role="button" tabindex="0">
+                <span class="card-number">02</span>
+                <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>الخط العلوي + الارتكاز</h3>
+                <p>الصف العلوي مع دمج خط الارتكاز</p>
+                <div class="card-keys"><span class="card-key-badge top-k">ض</span><span class="card-key-badge top-k">ص</span><span class="card-key-badge top-k">ث</span><span class="card-key-badge top-k">ق</span><span class="card-key-badge top-k">ف</span><span class="card-key-badge top-k">غ</span><span class="card-key-badge top-k">ع</span><span class="card-key-badge top-k">ه</span><span class="card-key-badge top-k">خ</span><span class="card-key-badge top-k">ح</span><span class="card-key-badge top-k">ء</span></div>
+                <button class="card-btn btn-primary">ابدأ التدريب <i class="fas fa-arrow-left"></i></button>
+            </div>
+            <div class="training-card active-card" onclick="openTimeModal(3)" role="button" tabindex="0">
+                <span class="card-number">03</span>
+                <div class="card-icon"><i class="fas fa-arrow-down"></i></div>
+                <h3>الخط السفلي + الارتكاز</h3>
+                <p>الصف السفلي مع دمج خط الارتكاز</p>
+                <div class="card-keys"><span class="card-key-badge bottom-k">ز</span><span class="card-key-badge bottom-k">و</span><span class="card-key-badge bottom-k">ظ</span><span class="card-key-badge bottom-k">ة</span><span class="card-key-badge bottom-k">د</span><span class="card-key-badge bottom-k">ج</span><span class="card-key-badge bottom-k">ر</span></div>
+                <button class="card-btn btn-primary">ابدأ التدريب <i class="fas fa-arrow-left"></i></button>
+            </div>
+        </div>
+    </section>
+    <section class="advanced-section">
+        <div class="adv-card" onclick="openTimeModal(4)" role="button" tabindex="0">
+            <span class="adv-card-number">ADV</span>
+            <div class="adv-card-inner">
+                <div class="adv-icon-wrap"><i class="fas fa-feather-alt"></i></div>
+                <div class="adv-content">
+                    <div class="adv-label"><i class="fas fa-star" style="font-size:.65rem"></i> تدريب متقدم</div>
+                    <h3>نص كامل — جميع الصفوف</h3>
+                    <p>تدرّب على نص عربي كامل يدمج جميع صفوف لوحة المفاتيح</p>
+                    <div class="adv-keys"><span class="card-key-badge">ش س ي ب ل ا ت ن م ك ط</span><span class="card-key-badge top-k">ض ص ث ق ف غ ع ه خ ح ء</span><span class="card-key-badge bottom-k">ز و ظ ة د ج ر</span></div>
+                    <button class="adv-btn">ابدأ التدريب المتقدم <i class="fas fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="test-card" onclick="openTimeModal(5)" role="button" tabindex="0">
+            <span class="test-card-number">TEST</span>
+            <div class="adv-card-inner">
+                <div class="test-icon-wrap"><i class="fas fa-clipboard-check"></i></div>
+                <div class="adv-content">
+                    <div class="test-label"><i class="fas fa-flag-checkered" style="font-size:.65rem"></i> اختبار نهائي</div>
+                    <h3>الاختبار النهائي — تقييم الكلمات</h3>
+                    <p>اختبر مهارتك الحقيقية — النص فوق وتكتب تحته، أي خطأ في كلمة يُلوّنها بالأحمر كاملة</p>
+                    <div class="test-features">
+                        <div class="test-feat"><i class="fas fa-check-circle"></i> تقييم كلمة بكلمة</div>
+                        <div class="test-feat"><i class="fas fa-pen"></i> كتابة تحت النص</div>
+                        <div class="test-feat"><i class="fas fa-times-circle"></i> تلوين الخطأ بالأحمر</div>
+                    </div>
+                    <button class="test-btn">ابدأ الاختبار النهائي <i class="fas fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features">
+        <h2 class="section-title">لماذا إتقان؟</h2>
+        <div class="features-grid">
+            <div class="feature-item"><i class="fas fa-chart-line"></i><h4>تتبع الأداء</h4><p>إحصائيات فورية للسرعة والدقة</p></div>
+            <div class="feature-item"><i class="fas fa-keyboard"></i><h4>لوحة تفاعلية</h4><p>ألوان مميزة لكل صف من المفاتيح</p></div>
+            <div class="feature-item"><i class="fas fa-graduation-cap"></i><h4>منهج متدرج</h4><p>من الكلمات البسيطة للاختبارات الكاملة</p></div>
+            <div class="feature-item"><i class="fas fa-bullseye"></i><h4>نتائج مفصلة</h4><p>تقرير شامل مع تصنيف وتقييم نهائي</p></div>
+        </div>
+    </section>
+</div>
+
+<!-- ===== نافذة الوقت ===== -->
+<div id="time-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <h2>اختر مدة التدريب</h2>
+        <p class="modal-desc">حدد المدة الزمنية ثم ابدأ الكتابة مباشرة</p>
+        <div class="modal-training-info"><i class="fas fa-info-circle"></i><span>التدريب: <strong id="modal-training-name"></strong></span></div>
+        <div class="time-grid">
+            <button class="time-option" onclick="startExercise(60)"><span class="time-val">1</span><span class="time-label">دقيقة</span></button>
+            <button class="time-option" onclick="startExercise(300)"><span class="time-val">5</span><span class="time-label">دقائق</span></button>
+            <button class="time-option" onclick="startExercise(600)"><span class="time-val">10</span><span class="time-label">دقائق</span></button>
+        </div>
+        <button class="modal-back" onclick="closeTimeModal()"><i class="fas fa-arrow-right"></i> العودة للقائمة</button>
+    </div>
+</div>
+
+<!-- ===== شاشة الكتابة ===== -->
+<div id="typing-screen" class="screen">
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <div class="typing-header">
+        <div class="typing-title"><span class="tt-badge" id="tt-badge"></span><span id="tt-name"></span></div>
+        <div class="stats-row">
+            <div class="stat-item"><div class="stat-value timer" id="timer-display">05:00</div><div class="stat-label">الوقت المتبقي</div></div>
+            <div class="stat-item"><div class="stat-value" id="wpm-display">0</div><div class="stat-label" id="wpm-label">كلمة/دقيقة</div></div>
+            <div class="stat-item"><div class="stat-value" id="accuracy-display">100%</div><div class="stat-label">الدقة</div></div>
+            <div class="stat-item"><div class="stat-value error-count" id="errors-display">0</div><div class="stat-label" id="errors-label">الأخطاء</div></div>
+        </div>
+        <button class="back-btn" onclick="quitExercise()"><i class="fas fa-times"></i> إنهاء</button>
+    </div>
+
+    <div class="text-area" id="char-mode-area">
+        <div class="text-container" id="text-container">
+            <span class="text-label" id="text-label">النص المستهدف</span>
+            <div id="text-display"></div>
+        </div>
+    </div>
+
+    <div class="word-fullscreen" id="word-mode-area">
+        <div class="word-wrapper">
+            <div class="source-panel" id="source-panel">
+                <div class="source-panel-label"><i class="fas fa-eye"></i> النص الأصلي — اقرأ ثم اكتب في الأسفل</div>
+                <div id="source-display"></div>
+            </div>
+            <div class="word-divider"></div>
+            <div class="typed-panel" id="typed-panel">
+                <div class="typed-panel-label"><i class="fas fa-pen-nib"></i> منطقة الكتابة — ابدأ الكتابة هنا</div>
+                <div id="typed-display"></div>
+            </div>
+        </div>
+        <div class="word-footer">
+            <div class="word-hint"><kbd>مسافة</kbd> لإكمال الكلمة &nbsp; <kbd>Backspace</kbd> للتراجع</div>
+            <div class="word-progress-text" id="word-progress-text">0 / 0 كلمة</div>
+        </div>
+    </div>
+
+    <div class="keyboard-area" id="keyboard-area">
+        <div class="keyboard-hint">اضغط على الحرف التالي المُظلل بلون <span>ذهبي</span></div>
+        <div class="keyboard" id="keyboard"></div>
+        <div class="kb-legend" id="kb-legend">
+            <div class="kb-legend-item"><div class="kb-legend-dot home"></div> خط الارتكاز</div>
+            <div class="kb-legend-item"><div class="kb-legend-dot top"></div> الخط العلوي</div>
+            <div class="kb-legend-item"><div class="kb-legend-dot bottom"></div> الخط السفلي</div>
+            <div class="kb-legend-item"><div class="kb-legend-dot inactive"></div> غير مطلوب</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== النتائج ===== -->
+<div id="results-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="results-content">
+            <div class="grade-badge" id="grade-badge"></div>
+            <div class="grade-text" id="grade-text"></div>
+            <div class="results-grid" id="results-grid"></div>
+            <div class="results-actions">
+                <button class="btn-result btn-retry" onclick="retryExercise()"><i class="fas fa-redo"></i> إعادة المحاولة</button>
+                <button class="btn-result btn-menu" onclick="backToMenu()"><i class="fas fa-home"></i> القائمة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const fullText = `بعد الانتشار الكبير للحواسيب الثابتة والمحمولة وبعد انتشار الكثير من مواقع التواصل الاجتماعي مثل الفيسبوك، وتحولها إلى جزء لا يتجزأ من حياة الإنسان، أصبح لزامًا على مستخدمي الحواسيب عمومًا والإنترنت خصوصًا التعود على الكتابة الصحيحة والسريعة على لوحة المفاتيح، وهو ما يعرف باسم الرقن باللمس.
+
+فما هو هذا النوع من الكتابة؟ وكيف يمكن تعلمه؟ وأين تكمن أهميته؟
+
+الرقن باللمس، أو الكتابة باللمس، أو الطباعة باللمس، أو الطباعة العمياء، كلها مسميات لنوع واحد من الكتابة وهي الكتابة على لوحة المفاتيح الخاصة بالحواسيب. ترجع فكرة هذا النوع من الكتابة إلى موظف محكمة يدعى فرانك إدوارد، حيث يُعتقد أنه اخترع الفكرة وقام بتدريسها للكثيرين منذ أكثر من قرن من الزمن في الولايات المتحدة الأمريكية.
+
+يشترط في هذه المهارة أن يقوم الكاتب بالكتابة على لوحة المفاتيح بسرعة كبيرة دون النظر أو استخدام حاسة البصر لإيجاد المفاتيح. يتم ذلك بوضع أصابع اليد الثمانية في خط أفقي واحد، وهو ما يعرف بالصف الأوسط أو صف الارتكاز، ثم يتم بعدها تحريك الأصابع إما لأعلى أو أسفل للنقر على المفتاح المطلوب والعودة إلى المكان الأصلي. تتميز معظم لوحات المفاتيح باحتوائها على شرائط بارزة على حرفي الارتكاز الباء والتاء بالنسبة للمستخدمين العرب، وهذا لتسهيل عملية تمركز أصابع المستخدم في أماكنها الصحيحة بعد تحسس هذه الشرائط.
+
+ولأن اللغة المستخدمة في لوحة المفاتيح تختلف من بلد إلى آخر، فإنه من الطبيعي أيضًا أن تختلف أنظمة الكتابة باللمس إلا أن هذه الاختلافات غالبًا تكون نسبية.
+
+وقد أصبح تعلم الطباعة باللمس مطلبًا ملحًا نظرًا للفوائد الكثيرة التي يكتسبها متعلم هذا الفن، والتي سنتحدث عنها وعن أهميتها لاحقًا.
+
+وللإجابة على التساؤل الذي طرحناه في البداية: كيف يمكن تعلم الطباعة باللمس؟ فلا يفوتنا الإشارة إلى أن موقع إتقان أنشأ خصيصًا لمساعدة المستخدمين على اكتساب هذه المهارة. جدير بالذكر أن موقع إتقان هو الموقع الأول من نوعه لتعليم الطباعة باللمس بطريقة بسيطة وعصرية.
+
+وبصفتنا مسؤولين عن موقع إتقان، وواثقين في مستوى الخدمات التي نقدمها، فإنه يسعدنا كثيرًا الاقتراح على كل مستخدم للإنترنت، وكل كاتب على لوحة المفاتيح، أن يستعين بموقع إتقان ليساهم في تحسين مهاراته وسرعته في الكتابة.`;
+
+const trainings = {
+    1:{name:'خط الارتكاز',label:'النص المستهدف — خط الارتكاز',homeKeys:new Set(['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط',' ']),topKeys:new Set(),bottomKeys:new Set(),mode:'char',text:'باب بابا بنت بنتي بستان بال بالي باسم بسام تال تالي تام تمام تم تمت تن تنان تسلم تبان سلم سلام سامي سلمان سال سيل سيلان سنان سنبل سهل شال شمال شمس شامل شبان شبال شمالي شيب شامل كتب كتاب كاتب كامل كمال كمال كتمان كمان كيس كيل كيان مال مالي ماما ممتاز متين متان مسان مسالم مسيل مبين نبيل نبال نبات نسيم نسيان نيل نيال نبال طال طالب طبل طبال طين طيلة طمان طلال لاعب لبان لبنة لسان ليان ليلى لبيب لمعان ملابس ملعب ملامح مناسب منال منبت منبع منبت نابل نبات سليم سالم سامي باسم بلال نبيل كمال طلال ليان سنان تميم شامل شمس شبان مبين سهيل لبيب كيان بيان بنان منال ملاك ملاك تلال تبيت تسليم سلامة مسالم متسامح سامي نبيل طالب كاتب كامل شامل منساب منساب بسيط باسم متين مائل نائم سائل كاتب بيتي بابي مالي ممال تمال تنال تالب سالت شالت نالت مالت بيان كيان سنان بنان ليان ملاك بلال نبيل كمال طلال شامل سالم سليم تميم باسم سامي منال كيان ليان بنان سنان نبيل كمال شمس طالب كاتب كتاب سلام تمام شمال بيت باب سلم شال مال نال كال سال طال بان بين تين تينا'},
+    2:{name:'الخط العلوي + الارتكاز',label:'النص المستهدف — الخط العلوي مع خط الارتكاز',homeKeys:new Set(['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط',' ']),topKeys:new Set(['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ء']),bottomKeys:new Set(),mode:'char',text:'صباح فضاء حساب هلال جمال صديق قلم فستان حديقة صالح حفيد عالم غسال دليل خيال صيانة قاضي هندسة فلاح جالس ضباب صيام ثقافة قصة فضاء غابة عشاء هدية خالد حسام جهاد دخان صالة فاصل قائد عادل غسان هشام خليل جاسم دائم صباحات فضائل حكاية هداية جلالة دلالة عصافير غياب فساد قصاص صديقان جميل هائل حافلة خزان دفاتر عقال غزال فنان قماش صيانة حسن هاني جلال داني صالحات فلاحات قصائد عابد غالي هديل خاشع حليم جميلات دليلات صافي فضي قاسي فادي غيث عيسى هشاشة خفيف حديث جديد دقيق صديقات فصول قصص عصافي غيوم هلالات خيام حبال جبال دلال صالح فلاح قاسم عادل غالي هاني خليل حليم جلال داني صباحي فضائي قصصي عالمي غنائي هاتفي خيالي حديثي جهادي دراسي صافي فاني قاضي عالي غالي هادي خالي حالي جاري دائم صناديد فضيات قصاصات عصافير غزالات هدايات خيالات حكايات جمالات دلالات صالحات فلاحات قاصد عاشد غارس هاجر خادم حارس جاهد دافع صياد فهد قيس عهد غسان هشام خالد حسام جمال دلال صالح فلاح قاسم عادل غالي هاني خليل حليم جلال داني صباح فضاء قصة عالم هلال خيال حديث جمال دليل'},
+    3:{name:'الخط السفلي + الارتكاز',label:'النص المستهدف — الخط السفلي مع خط الارتكاز',homeKeys:new Set(['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط',' ']),topKeys:new Set(),bottomKeys:new Set(['ز','و','ظ','ة','د','ج','ر']),mode:'char',text:'بيت باب بابا بنت بنان بيان بلال سالم سليم سامي تميم طالب كاتب كتاب كمال كيان ليان منال نبيل طلال رمال رمان رنين رسالة رسام رسامة وردة ورود وسام وسيلة وزارة وزير زمالة زينة زياد زيارة زوال وراء رؤيا رئيس رئاسة مؤمن مؤسسة سؤال مسؤول لؤلؤ رؤية بئر ماء سماء جزاء بناء إنباء إيمان أمان أمين أسماء إساءة إزالة رائد رواد روان رزان رؤوف وسيم وسيلة وزارة وزراء زائر زائرون زينة زميل زملاء وريث ورثة وردة ورود رمال رمان رسائل رسالة رئاسة موازين موازنة موازاة موائل مواليد موال موالاة ولاء وليد وليمة ولاية سوار سواحل سوائل سؤال سؤالات سواكن رواية روايات روتين روز ريال رياسة ريان ريانة زيارة زيارات زوال زوالات زمان زماني مؤونة مؤتمر مؤازرة مأوى مأمون مأساة بوابة بواب بوائل بوستان بوادر بواسل بيوت بيوتات بناؤون بناءات توازن توالي تواليت تواب توبة توتر تيسير تيسيرات توالي لوازم لواء لواءات لوبي لؤلؤة لؤلؤات نواة نواتج نواب نزيل نزول نزالات وسائل وساطة وسام وسامة سوار سواد سؤالات سواحل شواء شواءات شريان شواطئ شؤون شؤونات رتابة رتبة رتب رزين رزانة زائرات زمالات ولاية ولايات ولاة رؤساء رئيسة رئاسة رؤيا رؤى أول أولى أواصر أواخر أواسط إيصال إرسال إرادة إزالة إيواء إيوان إيلاف إيمان إيسار أسانيد أسباب أبواب أبواب أوابد أسوار أساليب أسئلة أسئلة أساسي أسامة أسيل أسيلات'},
+    4:{name:'تدريب متقدم — نص كامل',label:'النص المستهدف — تدريب متقدم',homeKeys:new Set(['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط',' ']),topKeys:new Set(['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ء']),bottomKeys:new Set(['ز','و','ظ','ة','د','ج','ر']),mode:'char',text:fullText},
+    5:{name:'الاختبار النهائي — تقييم الكلمات',label:'الاختبار النهائي',homeKeys:new Set(['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط',' ']),topKeys:new Set(['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ء']),bottomKeys:new Set(['ز','و','ظ','ة','د','ج','ر']),mode:'word',text:fullText}
+};
+
+const keyboardRows=[
+    {keys:['ذ','١','٢','٣','٤','٥','٦','٧','٨','٩','٠','-'],type:'number'},
+    {keys:['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ء'],type:'top'},
+    {keys:['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],type:'home'},
+    {keys:['ز','و','ظ','ة','د','ج','ر'],type:'bottom'},
+];
+
+let currentTrainingId=1,sourceText='',currentIndex=0,typedChars=[],correctCount=0,errorCount=0;
+let totalTime=300,timeLeft=300,timerInterval=null,isExerciseActive=false,startTime=null,isWordMode=false;
+let srcTokens=[],wTokenIdx=0,wTyping='',wResults=[],wCorrectWords=0,wErrorWords=0,wCorrectChars=0,wTotalTypedChars=0;
+
+/* ===== تبديل المظهر ===== */
+function toggleTheme(){
+    const html=document.documentElement;
+    const isLight=html.getAttribute('data-theme')==='light';
+    if(isLight){
+        html.setAttribute('data-theme','dark');
+        document.querySelector('#theme-toggle i').className='fas fa-sun';
+    }else{
+        html.setAttribute('data-theme','light');
+        document.querySelector('#theme-toggle i').className='fas fa-moon';
+    }
+}
+
+/* ===== بناء لوحة المفاتيح ===== */
+function buildKeyboard(){
+    const kb=document.getElementById('keyboard');kb.innerHTML='';
+    keyboardRows.forEach(row=>{
+        const rowDiv=document.createElement('div');rowDiv.className='kb-row';
+        row.keys.forEach(k=>{
+            const keyEl=document.createElement('div');
+            keyEl.className='key';
+            keyEl.dataset.key=k;
+            keyEl.textContent=k;
+            if(row.type==='home') keyEl.classList.add('home-key');
+            else if(row.type==='top') keyEl.classList.add('top-row-key');
+            else if(row.type==='bottom') keyEl.classList.add('bottom-row-key');
+            else keyEl.classList.add('key-sm');
+            rowDiv.appendChild(keyEl);
+        });
+        kb.appendChild(rowDiv);
+    });
+    /* صف المسافة */
+    const spaceRow=document.createElement('div');spaceRow.className='kb-row';
+    const spaceKey=document.createElement('div');
+    spaceKey.className='key space-key home-key';
+    spaceKey.dataset.key=' ';
+    spaceKey.textContent='مسافة';
+    spaceRow.appendChild(spaceKey);
+    kb.appendChild(spaceRow);
+}
+
+/* ===== تحديث تظليل المفتاح ===== */
+function highlightKey(char){
+    document.querySelectorAll('.key.active-key').forEach(k=>k.classList.remove('active-key'));
+    if(!char) return;
+    const target=document.querySelector(`.key[data-key="${char}"]`);
+    if(target) target.classList.add('active-key');
+}
+
+/* ===== تأثير الضغط ===== */
+function pressKeyAnim(char){
+    const k=document.querySelector(`.key[data-key="${char}"]`);
+    if(!k) return;
+    k.classList.add('pressed');
+    setTimeout(()=>k.classList.remove('pressed'),120);
+}
+
+/* ===== تنسيق الوقت ===== */
+function formatTime(s){
+    const m=Math.floor(s/60);const sec=s%60;
+    return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+
+/* ===== فتح نافذة الوقت ===== */
+function openTimeModal(id){
+    currentTrainingId=id;
+    document.getElementById('modal-training-name').textContent=trainings[id].name;
+    document.getElementById('time-modal').classList.add('show');
+}
+
+function closeTimeModal(){
+    document.getElementById('time-modal').classList.remove('show');
+}
+
+/* ===== إظهار الشاشة ===== */
+function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* ===== بدء التمرين ===== */
+function startExercise(duration){
+    closeTimeModal();
+    const t=trainings[currentTrainingId];
+    totalTime=duration;timeLeft=duration;
+    currentIndex=0;typedChars=[];correctCount=0;errorCount=0;
+    startTime=null;isExerciseActive=false;
+    isWordMode=t.mode==='word';
+
+    /* إعداد العنوان */
+    const badge=document.getElementById('tt-badge');
+    badge.textContent=t.name;
+    badge.className='tt-badge';
+    if(currentTrainingId===4) badge.classList.add('adv-badge');
+    if(currentTrainingId===5) badge.classList.add('test-badge');
+    document.getElementById('tt-name').textContent='';
+
+    /* إعداد المؤقت */
+    document.getElementById('timer-display').textContent=formatTime(timeLeft);
+    document.getElementById('wpm-display').textContent='0';
+    document.getElementById('accuracy-display').textContent='100%';
+    document.getElementById('errors-display').textContent='0';
+    document.getElementById('progress-fill').style.width='0%';
+
+    if(isWordMode){
+        /* وضع الكلمة */
+        srcTokens=t.text.split(/\s+/).filter(w=>w.length>0);
+        wTokenIdx=0;wTyping='';wResults=[];wCorrectWords=0;wErrorWords=0;wCorrectChars=0;wTotalTypedChars=0;
+        renderSourcePanel();
+        renderTypedPanel();
+        document.getElementById('word-progress-text').textContent=`0 / ${srcTokens.length} كلمة`;
+        document.getElementById('char-mode-area').classList.add('word-hidden');
+        document.getElementById('word-mode-area').classList.add('active');
+        document.getElementById('keyboard-area').classList.add('kb-hidden');
+        highlightKey(null);
+    }else{
+        /* وضع الحرف */
+        sourceText=t.text;
+        document.getElementById('text-label').textContent=t.label;
+        const container=document.getElementById('text-container');
+        container.classList.toggle('adv-text',currentTrainingId===4);
+        renderCharText();
+        document.getElementById('char-mode-area').classList.remove('word-hidden');
+        document.getElementById('word-mode-area').classList.remove('active');
+        document.getElementById('keyboard-area').classList.remove('kb-hidden');
+        highlightKey(sourceText[0]);
+    }
+
+    showScreen('typing-screen');
+    if(timerInterval) clearInterval(timerInterval);
+}
+
+/* ===== عرض نص الحروف ===== */
+function renderCharText(){
+    const display=document.getElementById('text-display');display.innerHTML='';
+    for(let i=0;i<sourceText.length;i++){
+        const span=document.createElement('span');
+        span.className='char';
+        if(sourceText[i]===' '){span.classList.add('space-char');span.innerHTML='&nbsp;';}
+        else{span.textContent=sourceText[i];}
+        if(i<currentIndex){
+            span.classList.add(typedChars[i]?'correct':'incorrect');
+        }else if(i===currentIndex){
+            span.classList.add('current');
+        }else{
+            span.classList.add('upcoming');
+        }
+        display.appendChild(span);
+    }
+    /* تمرير تلقائي */
+    const cur=display.querySelector('.char.current');
+    if(cur) cur.scrollIntoView({block:'center',behavior:'smooth'});
+}
+
+/* ===== عرض لوحة المصدر (وضع الكلمة) ===== */
+function renderSourcePanel(){
+    const display=document.getElementById('source-display');display.innerHTML='';
+    srcTokens.forEach((w,i)=>{
+        if(i>0 && i%12===0){const br=document.createElement('span');br.className='sw-break';display.appendChild(br);}
+        const span=document.createElement('span');span.className='sw';
+        span.textContent=w;
+        if(i<wTokenIdx) span.classList.add(wResults[i]?'sw-correct':'sw-error');
+        else if(i===wTokenIdx) span.classList.add('sw-active');
+        display.appendChild(span);
+    });
+    const active=display.querySelector('.sw-active');
+    if(active) active.scrollIntoView({block:'center',behavior:'smooth'});
+}
+
+/* ===== عرض لوحة الكتابة (وضع الكلمة) ===== */
+function renderTypedPanel(){
+    const display=document.getElementById('typed-display');display.innerHTML='';
+    for(let i=0;i<wResults.length;i++){
+        if(i>0 && i%12===0){const br=document.createElement('span');br.className='tw-break';display.appendChild(br);}
+        const span=document.createElement('span');span.className='tw';
+        span.textContent=srcTokens[i];
+        span.classList.add(wResults[i]?'tw-correct':'tw-error');
+        display.appendChild(span);
+    }
+    if(wTokenIdx<srcTokens.length){
+        if(wResults.length>0 && wResults.length%12===0){const br=document.createElement('span');br.className='tw-break';display.appendChild(br);}
+        const span=document.createElement('span');span.className='tw tw-current';
+        span.textContent=wTyping;
+        const cursor=document.createElement('span');cursor.className='word-cursor';
+        span.appendChild(cursor);
+        display.appendChild(span);
+    }
+    const panel=document.getElementById('typed-panel');
+    panel.scrollTop=panel.scrollHeight;
+}
+
+/* ===== تحديث الإحصائيات ===== */
+function updateStats(){
+    const elapsed=startTime?(Date.now()-startTime)/1000:0;
+    const minutes=elapsed/60||0.01;
+    if(isWordMode){
+        const wpm=Math.round((wCorrectChars/5)/minutes);
+        const total=wCorrectWords+wErrorWords;
+        const acc=total>0?Math.round((wCorrectWords/total)*100):100;
+        document.getElementById('wpm-display').textContent=wpm;
+        document.getElementById('accuracy-display').textContent=acc+'%';
+        document.getElementById('errors-display').textContent=wErrorWords;
+    }else{
+        const wpm=Math.round((correctCount/5)/minutes);
+        const total=typedChars.length;
+        const acc=total>0?Math.round((correctCount/total)*100):100;
+        document.getElementById('wpm-display').textContent=wpm;
+        document.getElementById('accuracy-display').textContent=acc+'%';
+        document.getElementById('errors-display').textContent=errorCount;
+    }
+}
+
+/* ===== تحديث شريط التقدم ===== */
+function updateProgress(){
+    let pct=0;
+    if(isWordMode){
+        pct=srcTokens.length>0?(wTokenIdx/srcTokens.length)*100:0;
+    }else{
+        pct=sourceText.length>0?(currentIndex/sourceText.length)*100:0;
+    }
+    document.getElementById('progress-fill').style.width=Math.min(pct,100)+'%';
+}
+
+/* ===== بدء المؤقت ===== */
+function startTimer(){
+    if(startTime) return;
+    startTime=Date.now();
+    timerInterval=setInterval(()=>{
+        timeLeft--;
+        document.getElementById('timer-display').textContent=formatTime(timeLeft);
+        updateStats();
+        if(timeLeft<=0){clearInterval(timerInterval);finishExercise();}
+    },1000);
+}
+
+/* ===== إنهاء التمرين ===== */
+function finishExercise(){isExerciseActive=false;clearInterval(timerInterval);showResults();}
+function quitExercise(){isExerciseActive=false;clearInterval(timerInterval);showScreen('landing-screen');}
+
+/* ===== إعادة المحاولة ===== */
+function retryExercise(){document.getElementById('results-modal').classList.remove('show');startExercise(totalTime);}
+
+/* ===== العودة للقائمة ===== */
+function backToMenu(){document.getElementById('results-modal').classList.remove('show');showScreen('landing-screen');}
+
+/* ===== عرض النتائج ===== */
+function showResults(){
+    const elapsed=startTime?(Date.now()-startTime)/1000:0;
+    const minutes=elapsed/60||0.01;
+    let wpm,accuracy,totalErrors,totalChars,grade,gradeClass,gradeText;
+
+    if(isWordMode){
+        wpm=Math.round((wCorrectChars/5)/minutes);
+        const total=wCorrectWords+wErrorWords;
+        accuracy=total>0?Math.round((wCorrectWords/total)*100):100;
+        totalErrors=wErrorWords;
+        totalChars=wTotalTypedChars;
+    }else{
+        wpm=Math.round((correctCount/5)/minutes);
+        const total=typedChars.length;
+        accuracy=total>0?Math.round((correctCount/total)*100):100;
+        totalErrors=errorCount;
+        totalChars=typedChars.length;
+    }
+
+    if(accuracy>=95&&wpm>=60){grade='ممتاز';gradeClass='grade-excellent';gradeText='أداء استثنائي! أنت محترف حقيقي';}
+    else if(accuracy>=90&&wpm>=45){grade='جيد جدا';gradeClass='grade-very-good';gradeText='أداء ممتاز، استمر بالتدريب';}
+    else if(accuracy>=80&&wpm>=30){grade='جيد';gradeClass='grade-good';gradeText='تقدم واضح، واصل التمرين';}
+    else if(accuracy>=65){grade='مقبول';gradeClass='grade-acceptable';gradeText='بداية جيدة، تحتاج لمزيد من الممارسة';}
+    else{grade='ضعيف';gradeClass='grade-weak';gradeText='لا تقلق، التكرار هو مفتاح الإتقان';}
+
+    const badge=document.getElementById('grade-badge');
+    badge.className='grade-badge '+gradeClass;badge.textContent=grade;
+    document.getElementById('grade-text').textContent=gradeText;
+
+    const grid=document.getElementById('results-grid');
+    grid.innerHTML=`
+        <div class="result-card"><div class="r-val" style="color:var(--accent)">${wpm}</div><div class="r-label">كلمة/دقيقة</div></div>
+        <div class="result-card"><div class="r-val" style="color:${accuracy>=80?'var(--accent)':'var(--error)'}">${accuracy}%</div><div class="r-label">نسبة الدقة</div></div>
+        <div class="result-card"><div class="r-val">${totalChars}</div><div class="r-label">إجمالي الحروف</div></div>
+        <div class="result-card"><div class="r-val" style="color:var(--error)">${totalErrors}</div><div class="r-label">عدد الأخطاء</div></div>
+        <div class="result-card"><div class="r-val">${formatTime(Math.round(elapsed))}</div><div class="r-label">الوقت المستغرق</div></div>
+        <div class="result-card"><div class="r-val">${isWordMode?wCorrectWords+'/'+srcTokens.length:correctCount+'/'+sourceText.length}</div><div class="r-label">${isWordMode?'الكلمات الصحيحة':'الحروف الصحيحة'}</div></div>
+    `;
+
+    document.getElementById('results-modal').classList.add('show');
+}
+
+/* ===== معالجة ضغطة المفتاح (وضع الحرف) ===== */
+function handleCharKey(e){
+    if(!isExerciseActive&&e.key!=='Backspace') startTimer();
+    isExerciseActive=true;
+    if(currentIndex>=sourceText.length) return;
+
+    const expected=sourceText[currentIndex];
+
+    if(e.key==='Backspace'){
+        if(currentIndex>0){
+            currentIndex--;
+            if(!typedChars[currentIndex]) errorCount=Math.max(0,errorCount-1);
+            else correctCount=Math.max(0,correctCount-1);
+            typedChars.pop();
+            renderCharText();
+            highlightKey(sourceText[currentIndex]);
+            updateStats();updateProgress();
+        }
+        return;
+    }
+
+    /* تجاهل مفاتيح التحكم */
+    if(e.key.length>1) return;
+
+    const typed=e.key;
+    pressKeyAnim(typed);
+
+    if(typed===expected){
+        typedChars.push(true);correctCount++;
+    }else{
+        typedChars.push(false);errorCount++;
+    }
+    currentIndex++;
+    renderCharText();
+    highlightKey(sourceText[currentIndex]||null);
+    updateStats();updateProgress();
+
+    if(currentIndex>=sourceText.length) finishExercise();
+}
+
+/* ===== معالجة ضغطة المفتاح (وضع الكلمة) ===== */
+function handleWordKey(e){
+    if(!isExerciseActive&&e.key!=='Backspace') startTimer();
+    isExerciseActive=true;
+    if(wTokenIdx>=srcTokens.length) return;
+
+    if(e.key==='Backspace'){
+        if(wTyping.length>0){
+            wTyping=wTyping.slice(0,-1);
+            wTotalTypedChars=Math.max(0,wTotalTypedChars-1);
+            renderTypedPanel();
+        }else if(wResults.length>0){
+            /* تراجع عن كلمة سابقة */
+            wTokenIdx--;
+            if(wResults[wTokenIdx]) wCorrectWords=Math.max(0,wCorrectWords-1);
+            else wErrorWords=Math.max(0,wErrorWords-1);
+            wResults.pop();
+            wTyping=srcTokens[wTokenIdx];
+            renderSourcePanel();renderTypedPanel();
+            document.getElementById('word-progress-text').textContent=`${wTokenIdx} / ${srcTokens.length} كلمة`;
+            updateStats();updateProgress();
+        }
+        return;
+    }
+
+    if(e.key.length>1) return;
+    if(e.key===' '){
+        /* إكمال الكلمة */
+        const target=srcTokens[wTokenIdx];
+        if(wTyping.length===0) return;
+        const isCorrect=wTyping===target;
+        wResults.push(isCorrect);
+        if(isCorrect){wCorrectWords++;wCorrectChars+=target.length;}
+        else wErrorWords++;
+        wTotalTypedChars+=wTyping.length+1;
+        wTokenIdx++;wTyping='';
+        renderSourcePanel();renderTypedPanel();
+        document.getElementById('word-progress-text').textContent=`${wTokenIdx} / ${srcTokens.length} كلمة`;
+        updateStats();updateProgress();
+        if(wTokenIdx>=srcTokens.length) finishExercise();
+        return;
+    }
+
+    wTyping+=e.key;
+    wTotalTypedChars++;
+    renderTypedPanel();
+}
+
+/* ===== مستمع لوحة المفاتيح ===== */
+document.addEventListener('keydown',function(e){
+    if(!document.getElementById('typing-screen').classList.contains('active')) return;
+    if(document.getElementById('results-modal').classList.contains('show')) return;
+    e.preventDefault();
+    if(isWordMode) handleWordKey(e);
+    else handleCharKey(e);
+});
+
+/* ===== التهيئة ===== */
+buildKeyboard();
+</script>
+</body>
+</html>
